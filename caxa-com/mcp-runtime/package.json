@@ -1,0 +1,7 @@
+{
+  "name": "caxa-mcp-runtime",
+  "version": "0.1.0",
+  "private": true,
+  "type": "commonjs",
+  "description": "归档 caxa-dsh 后继续提供 caxa-native MCP 工具和进程内桥接的运行目录（独立于 caxa-dsh 源码目录）"
+}

@@ -1,0 +1,13 @@
+{
+  "name": "caxa-com-integration",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "2t3 的独立 CAXA 3D COM 接入层（不修改 2t3 主体）",
+  "scripts": {
+    "build:host": "node scripts/build-host.js",
+    "test:offline": "node test/offline.js",
+    "test:com": "node test/com-smoke.js",
+    "smoke": "node test/com-smoke.js"
+  }
+}

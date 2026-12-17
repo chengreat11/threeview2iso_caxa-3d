@@ -1,0 +1,21 @@
+# 依赖与构建/运行输出
+node_modules/
+out/
+*.ics
+
+# 临时工作目录、日志与本地环境
+/work/
+*.log
+.env
+.env.*
+.DS_Store
+Thumbs.db
+
+# 本次针对 2t3 零件生成的示意图（不属于项目本体）
+/axonometric.png
+/three_view_check.png
+
+# CAXA 专有/编译二进制：公开仓库不提交，由本机 CAXA 3D 2024 生成
+/caxa-com/bin/
+/caxa-com/mcp-runtime/bridge-backup/*.dll
+/caxa-com/mcp-runtime/bridge-backup/*.exe

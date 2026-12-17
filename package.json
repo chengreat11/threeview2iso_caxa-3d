@@ -1,0 +1,24 @@
+{
+  "name": "threeview2iso",
+  "version": "0.2.0",
+  "description": "三视图工程图 → 读图（视图/剖视/圆/标注）→ 三维重建 → 轴测图 + 建模任务书",
+  "type": "module",
+  "main": "src/index.js",
+  "bin": {
+    "tvi": "src/cli/index.js"
+  },
+  "scripts": {
+    "test": "node test/run.js",
+    "read:rocker": "node src/cli/index.js read fixtures/rocker-arm.jpg -o out/rocker-arm",
+    "read:p5": "node src/cli/index.js read fixtures/bearing-support.jpg -o out/bearing-support --len top.w=62",
+    "build:rocker": "node src/cli/index.js build fixtures/rocker-arm.jpg --spec fixtures/rocker-arm.spec.json -o out/rocker-arm-build --res 200",
+    "build:p5": "node src/cli/index.js build fixtures/bearing-support.jpg --spec fixtures/bearing-support.spec.json -o out/bearing-support-build --box top=57,532,307,718 --len top.w=62 --res 200"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "jpeg-js": "^0.4.4",
+    "pngjs": "^7.0.0"
+  }
+}
