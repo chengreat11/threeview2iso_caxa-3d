@@ -2,6 +2,8 @@
 node_modules/
 out/
 *.ics
+# 最终交付件例外（轴承支座：精确菱形眼板 + 原生圆柱通孔，实测 62×47×45 mm）
+!caxa-out/final/bearing-support.ics
 
 # 临时工作目录、日志与本地环境
 /work/
