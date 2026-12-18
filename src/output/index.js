@@ -6,6 +6,9 @@ import { writePNG } from '../core/image.js';
 import { meshToOBJ } from '../model/mesh.js';
 import { buildPrompt } from './prompt.js';
 import { buildCaxaGuide } from './caxaGuide.js';
+import { SCHEMA_VERSION, IR_VERSION } from '../schema.js';
+import { featureSummary } from '../model/ir.js';
+import { planFromSpec } from '../model/planner.js';
 
 export function writeReading(analysis, outDir) {
   fs.mkdirSync(outDir, { recursive: true });
@@ -17,10 +20,13 @@ export function writeReading(analysis, outDir) {
 }
 
 // 建模交付物
-export function writeBuild({ spec, vox, mesh, isoCanvas, meta }, outDir) {
+export function writeBuild({ spec, ir, vox, mesh, isoCanvas, meta }, outDir) {
   fs.mkdirSync(outDir, { recursive: true });
-  const recipe = buildRecipe(spec);
+  if (!ir && spec) ir = planFromSpec(spec, { dims: { X: vox.dims.X, Y: vox.dims.Y, Z: spec.z.total } }).ir;
+  const recipe = buildRecipe(ir);
   const modelJson = {
+    schemaVersion: SCHEMA_VERSION,
+    irVersion: IR_VERSION,
     name: spec.name,
     units: meta.units,
     scale: meta.scale,
@@ -36,9 +42,12 @@ export function writeBuild({ spec, vox, mesh, isoCanvas, meta }, outDir) {
     volumeUnit: 'cm³',
     faceCount: mesh.count,
     features: spec.features,
+    ...(spec.params && Object.keys(spec.params).length ? { params: spec.params } : {}),
+    ir,
     recipe,
     source: meta.source,
     diagnostics: meta.diagnostics,
+    irWarnings: meta.irWarnings || [],
   };
   const modelPath = path.join(outDir, 'model.json');
   fs.writeFileSync(modelPath, JSON.stringify(modelJson, null, 2));
@@ -49,45 +58,28 @@ export function writeBuild({ spec, vox, mesh, isoCanvas, meta }, outDir) {
   const promptPath = path.join(outDir, 'prompt.md');
   fs.writeFileSync(promptPath, buildPrompt(spec, modelJson, recipe));
   const caxaPath = path.join(outDir, 'caxa-guide.md');
-  fs.writeFileSync(caxaPath, buildCaxaGuide(spec, modelJson, recipe));
+  fs.writeFileSync(caxaPath, buildCaxaGuide(spec, modelJson, recipe, ir));
   return { json: modelPath, obj: objPath, axonometric: axoPath, prompt: promptPath, caxaGuide: caxaPath };
 }
 
-function fmt(v) {
-  return typeof v === 'number' ? (Math.abs(v - Math.round(v)) < 0.05 ? String(Math.round(v)) : v.toFixed(1)) : JSON.stringify(v);
-}
-
-export function buildRecipe(spec) {
+// recipe 只由 IR 生成（展示用；真正的执行以 IR + 后端能力为准）。
+export function buildRecipe(ir) {
   const steps = [];
-  if (spec.z.baseTop > 0) {
+  if (ir.base && Number(ir.base.height) > 0) {
     steps.push({
       op: 'extrude_profile',
-      desc: spec.baseProfile === 'rect'
-        ? `底板：矩形按视图框范围拉伸 Z 0~${fmt(spec.z.baseTop)}`
-        : `底板：按俯视图剪影（含槽/缺口）拉伸 Z 0~${fmt(spec.z.baseTop)}`,
+      desc: ir.base.profile === 'rect'
+        ? `底板：矩形 ${ir.dims.X}×${ir.dims.Y} 拉伸 Z 0~${ir.base.height}`
+        : `底板：按俯视剪影（含槽/缺口，${(ir.base.contours || []).length} 环）拉伸 Z 0~${ir.base.height}`,
+      params: ir.base,
     });
   }
-  for (const f of spec.features) {
-    let desc = f.label || '';
-    if (f.type === 'boss' || f.type === 'bore') {
-      const verb = f.type === 'boss' ? '加' : '减';
-      if (f.axis === 'X' || f.axis === 'Y') {
-        desc = desc || `${verb}水平圆柱 Ø${fmt(Number(f.d))}，沿 ${f.axis} 向，轴线过 ${JSON.stringify(f.axisLine)}`;
-      } else {
-        desc = desc || `${verb} Z 向圆柱 Ø${fmt(Number(f.d))}，圆心 (${(f.at || []).join(',')})，Z ${fmt(f.z?.[0])}~${fmt(f.z?.[1])}`;
-      }
-    } else if (f.type === 'add_box' || f.type === 'cut_box') {
-      desc = desc || `${f.type === 'add_box' ? '加' : '减'}长方体 X ${f.x} Y ${f.y} Z ${f.z}`;
-    } else if (f.type === 'add_prism' || f.type === 'cut_prism') {
-      const ax = f.axis || 'X';
-      const range = f.range || (ax === 'X' ? f.x : ax === 'Y' ? f.y : f.z);
-      desc = desc || `${f.type === 'add_prism' ? '加' : '减'}多边形沿 ${ax} 向拉伸 ${range}（${(f.points || []).length} 点）`;
-    } else if (f.type === 'cut_slot') {
-      desc = desc || `切 U 型槽：宽 ${fmt(Number(f.width))} 深 ${fmt(Number(f.depth))}（${f.axis} ${f.side} 侧切入）`;
-    } else if (f.type === 'add_arch') {
-      desc = desc || `加带半圆顶立板 R${fmt(Number(f.r ?? (f.x[1] - f.x[0]) / 2))}`;
-    }
-    steps.push({ op: f.type, desc, params: f });
+  for (const f of ir.features) {
+    steps.push({
+      op: f.sourceType || f.shape.type,
+      desc: `${f.label ? f.label + '：' : ''}${featureSummary(f)}`,
+      params: f,
+    });
   }
   return steps;
 }

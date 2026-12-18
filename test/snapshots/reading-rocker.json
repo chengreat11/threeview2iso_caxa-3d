@@ -1,0 +1,510 @@
+{
+  "schemaVersion": 1,
+  "file": "rocker-arm.jpg",
+  "sheet": {
+    "w": 571,
+    "h": 730,
+    "threshold": 141,
+    "inkRatio": 0.0563,
+    "frameStripped": false,
+    "frame": null,
+    "notes": [
+      "光栅通路：571x730，Otsu 阈值 141"
+    ]
+  },
+  "lineWidth": {
+    "bimodal": true,
+    "threshold": 1.5,
+    "thickRatio": 0.784,
+    "inkPixels": 23451,
+    "note": "粗实线=可见轮廓；细线=尺寸/剖面线/中心线；单峰时安全退回全墨迹"
+  },
+  "layout": {
+    "kind": "pair",
+    "threeViewReady": false,
+    "topBelow": true,
+    "sideRight": true,
+    "score": 0.895,
+    "err": 0.015,
+    "relation": {
+      "vGap": 308,
+      "wErr": 0.002,
+      "dCx": 1
+    },
+    "topFlipV": true,
+    "sideFlipH": true,
+    "notes": [
+      "只配到主视图+俯视图（缺侧视图），三向求交不可用；可用 --spec 半自动堆叠",
+      "有 1 块未归属视图（可能是剖视图/局部视图/文字块），已列入 extras"
+    ]
+  },
+  "scale": {
+    "mmPerPx": null,
+    "scaleKnown": false,
+    "how": "未标定比例（输出以像素为单位，比例待定）"
+  },
+  "sections": {
+    "perView": {
+      "front": {
+        "type": "none",
+        "runs": 0,
+        "perK": 0,
+        "asym": 0,
+        "angleDeg": 45,
+        "minPerK": 0.3,
+        "minAsym": 0.22,
+        "lines": 0,
+        "minLines": 4,
+        "regular": 0,
+        "spacing": 0,
+        "source": "thin",
+        "inkFallback": {
+          "runs": 27,
+          "perK": 0.484,
+          "asym": 0.185,
+          "angleDeg": 135,
+          "source": "ink-fallback"
+        }
+      },
+      "top": {
+        "type": "none",
+        "runs": 0,
+        "perK": 0,
+        "asym": 0,
+        "angleDeg": 45,
+        "minPerK": 0.3,
+        "minAsym": 0.22,
+        "lines": 0,
+        "minLines": 4,
+        "regular": 0,
+        "spacing": 0,
+        "source": "thin",
+        "inkFallback": {
+          "runs": 440,
+          "perK": 3.67,
+          "asym": 0.241,
+          "angleDeg": 45,
+          "source": "ink-fallback"
+        }
+      }
+    },
+    "any": false,
+    "blocking": []
+  },
+  "views": {
+    "front": {
+      "role": "front",
+      "bbox": {
+        "x0": 51,
+        "y0": 34,
+        "x1": 523,
+        "y1": 151,
+        "w": 473,
+        "h": 118
+      },
+      "silhouetteArea": 38090,
+      "fillRatio": 5.313455657492355,
+      "openContour": false,
+      "lineWidth": {
+        "bimodal": true,
+        "threshold": 1.5,
+        "thickRatio": 0.843,
+        "usedThickOnly": true,
+        "fallbackReason": null
+      },
+      "axes": [
+        {
+          "kind": "symmetry",
+          "orientation": "H",
+          "pos": 59
+        },
+        {
+          "kind": "symmetry",
+          "orientation": "V",
+          "pos": 236.5
+        }
+      ],
+      "section": {
+        "type": "none",
+        "runs": 0,
+        "perK": 0,
+        "asym": 0,
+        "angleDeg": 45,
+        "minPerK": 0.3,
+        "minAsym": 0.22,
+        "lines": 0,
+        "minLines": 4,
+        "regular": 0,
+        "spacing": 0,
+        "source": "thin",
+        "inkFallback": {
+          "runs": 27,
+          "perK": 0.484,
+          "asym": 0.185,
+          "angleDeg": 135,
+          "source": "ink-fallback"
+        }
+      },
+      "groups": [],
+      "circles": []
+    },
+    "top": {
+      "role": "top",
+      "bbox": {
+        "x0": 51,
+        "y0": 459,
+        "x1": 522,
+        "y1": 712,
+        "w": 472,
+        "h": 254
+      },
+      "silhouetteArea": 71026,
+      "fillRatio": 5.605594835536428,
+      "openContour": false,
+      "lineWidth": {
+        "bimodal": true,
+        "threshold": 1.5,
+        "thickRatio": 0.881,
+        "usedThickOnly": true,
+        "fallbackReason": null
+      },
+      "axes": [
+        {
+          "kind": "centerline",
+          "orientation": "H",
+          "pos": 89.3,
+          "through": [
+            233.9,
+            89.3
+          ]
+        },
+        {
+          "kind": "centerline",
+          "orientation": "V",
+          "pos": 233.9,
+          "through": [
+            233.9,
+            89.3
+          ]
+        },
+        {
+          "kind": "centerline",
+          "orientation": "H",
+          "pos": 190.7,
+          "through": [
+            408.8,
+            190.7
+          ]
+        },
+        {
+          "kind": "centerline",
+          "orientation": "V",
+          "pos": 408.8,
+          "through": [
+            408.8,
+            190.7
+          ]
+        },
+        {
+          "kind": "symmetry",
+          "orientation": "H",
+          "pos": 127
+        },
+        {
+          "kind": "symmetry",
+          "orientation": "V",
+          "pos": 236
+        }
+      ],
+      "section": {
+        "type": "none",
+        "runs": 0,
+        "perK": 0,
+        "asym": 0,
+        "angleDeg": 45,
+        "minPerK": 0.3,
+        "minAsym": 0.22,
+        "lines": 0,
+        "minLines": 4,
+        "regular": 0,
+        "spacing": 0,
+        "source": "thin",
+        "inkFallback": {
+          "runs": 440,
+          "perK": 3.67,
+          "asym": 0.241,
+          "angleDeg": 45,
+          "source": "ink-fallback"
+        }
+      },
+      "groups": [
+        {
+          "group": 0,
+          "cx": 233.9,
+          "cy": 89.3,
+          "radii": [
+            174,
+            118,
+            80
+          ]
+        },
+        {
+          "group": 1,
+          "cx": 408.8,
+          "cy": 190.7,
+          "radii": [
+            66
+          ]
+        }
+      ],
+      "circles": [
+        {
+          "group": 0,
+          "cx": 233.6,
+          "cy": 89.1,
+          "cxGlobal": 284.6,
+          "cyGlobal": 548.1,
+          "r": 87,
+          "dPx": 174,
+          "coverage": 1,
+          "interiorInkRatio": 0.229,
+          "solidSupport": 1,
+          "ringGaps": 0,
+          "maxRingGapDeg": 0
+        },
+        {
+          "group": 0,
+          "cx": 234,
+          "cy": 89.1,
+          "cxGlobal": 285,
+          "cyGlobal": 548.1,
+          "r": 59,
+          "dPx": 118,
+          "coverage": 1,
+          "interiorInkRatio": 0.239,
+          "solidSupport": 1,
+          "ringGaps": 0,
+          "maxRingGapDeg": 0
+        },
+        {
+          "group": 0,
+          "cx": 234.1,
+          "cy": 89.7,
+          "cxGlobal": 285.1,
+          "cyGlobal": 548.7,
+          "r": 40,
+          "dPx": 80,
+          "coverage": 1,
+          "interiorInkRatio": 0.15,
+          "solidSupport": 1,
+          "ringGaps": 0,
+          "maxRingGapDeg": 0
+        },
+        {
+          "group": 1,
+          "cx": 408.8,
+          "cy": 190.7,
+          "cxGlobal": 459.8,
+          "cyGlobal": 649.7,
+          "r": 33,
+          "dPx": 66,
+          "coverage": 1,
+          "interiorInkRatio": 0.072,
+          "solidSupport": 1,
+          "ringGaps": 0,
+          "maxRingGapDeg": 0
+        }
+      ]
+    },
+    "side": null
+  },
+  "extras": [
+    {
+      "role": "extra",
+      "bbox": {
+        "x0": 52,
+        "y0": 242,
+        "x1": 448,
+        "y1": 396,
+        "w": 397,
+        "h": 155
+      },
+      "silhouetteArea": 21,
+      "fillRatio": null,
+      "openContour": true,
+      "lineWidth": {
+        "bimodal": true,
+        "threshold": 1.5,
+        "thickRatio": 0.23,
+        "usedThickOnly": true,
+        "fallbackReason": null
+      },
+      "axes": [
+        {
+          "kind": "symmetry",
+          "orientation": "H",
+          "pos": 77.5
+        },
+        {
+          "kind": "symmetry",
+          "orientation": "V",
+          "pos": 198.5
+        }
+      ],
+      "section": {
+        "type": "none",
+        "runs": 0,
+        "perK": 0,
+        "asym": 0,
+        "angleDeg": 45,
+        "minPerK": 0.3,
+        "minAsym": 0.22,
+        "lines": 0,
+        "minLines": 4,
+        "regular": 0,
+        "spacing": 0,
+        "source": "thin",
+        "inkFallback": {
+          "runs": 0,
+          "perK": 0,
+          "asym": 0,
+          "angleDeg": 45,
+          "source": "ink-fallback"
+        }
+      },
+      "groups": [],
+      "circles": []
+    }
+  ],
+  "annotations": {
+    "thinComponents": 146,
+    "textLike": 96,
+    "straightLong": 8,
+    "other": 9,
+    "longLines": [
+      {
+        "x0": 285,
+        "y0": 38,
+        "x1": 286,
+        "y1": 75,
+        "len": 38,
+        "horizontal": false
+      },
+      {
+        "x0": 285,
+        "y0": 102,
+        "x1": 286,
+        "y1": 147,
+        "len": 46,
+        "horizontal": false
+      },
+      {
+        "x0": 201,
+        "y0": 260,
+        "x1": 250,
+        "y1": 263,
+        "len": 50,
+        "horizontal": true
+      },
+      {
+        "x0": 375,
+        "y0": 275,
+        "x1": 448,
+        "y1": 276,
+        "len": 74,
+        "horizontal": true
+      },
+      {
+        "x0": 108,
+        "y0": 307,
+        "x1": 199,
+        "y1": 323,
+        "len": 92,
+        "horizontal": true
+      },
+      {
+        "x0": 285,
+        "y0": 329,
+        "x1": 286,
+        "y1": 374,
+        "len": 46,
+        "horizontal": false
+      },
+      {
+        "x0": 55,
+        "y0": 376,
+        "x1": 106,
+        "y1": 377,
+        "len": 52,
+        "horizontal": true
+      },
+      {
+        "x0": 111,
+        "y0": 376,
+        "x1": 271,
+        "y1": 377,
+        "len": 161,
+        "horizontal": true
+      }
+    ],
+    "thinRatio": 0.216,
+    "limits": "启发式统计（非 OCR）：只区分文字块/长直线/其他；虚线、点画线、波浪线尚未单独分类"
+  },
+  "brokenLines": {
+    "chains": 34,
+    "pixels": 1648,
+    "byDir": {
+      "H": 11,
+      "V": 23,
+      "D+": 0,
+      "D-": 0
+    },
+    "centerlineChains": 12,
+    "otherChains": 22,
+    "protectedRingPixels": 10,
+    "gapMax": 6,
+    "minRuns": 3,
+    "minSpan": 37,
+    "note": "续线（虚线/点画线）不当实体结构：停在轴线/对称线上的归为中心线；圆环带上的墨迹一律保护为结构线（不计入续线）"
+  },
+  "blocks": [
+    {
+      "x0": 51,
+      "y0": 459,
+      "x1": 522,
+      "y1": 712,
+      "w": 472,
+      "h": 254,
+      "area": 67949
+    },
+    {
+      "x0": 51,
+      "y0": 34,
+      "x1": 523,
+      "y1": 151,
+      "w": 473,
+      "h": 118,
+      "area": 34574
+    },
+    {
+      "x0": 52,
+      "y0": 242,
+      "x1": 448,
+      "y1": 396,
+      "w": 397,
+      "h": 155,
+      "area": 2478
+    }
+  ],
+  "diagnostics": {
+    "warnings": [
+      "检出 34 段断续直线（1648px）：轴线/对称线 12 段（过圆心或视图对称线，只作定位、不当结构），其余 22 段；圆心处结构线受保护（10px 断线像素落在圆环带，已按结构线保护）",
+      "未检出剖面线：若图上存在\"简化剖视/不画剖面线的剖视图\"（如仅标 A—A），本检测无法识别，请人工确认 extras",
+      "只配到主视图+俯视图（缺侧视图），三向求交不可用；可用 --spec 半自动堆叠",
+      "有 1 块未归属视图（可能是剖视图/局部视图/文字块），已列入 extras",
+      "三视图不完整：三向求交（自动重建）不可用；可用 --spec 半自动堆叠",
+      "extras 中有未归属块，可能是剖视图/局部视图；请对照 reading.png 人工确认",
+      "比例未标定：输出以像素为单位（可用 --scale 或 --len 标定）"
+    ]
+  }
+}

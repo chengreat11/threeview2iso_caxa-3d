@@ -108,7 +108,7 @@ const meta = {
   isoName: 'axonometric.png',
 };
 fs.mkdirSync(outDir, { recursive: true });
-const files = writeBuild({ spec: norm, vox, mesh, isoCanvas: renderIso(mesh.quads, { width: 1500, height: 1050, dims: vox.dims }), meta }, outDir);
+const files = writeBuild({ spec: norm, ir: vox.ir, vox, mesh, isoCanvas: renderIso(mesh.quads, { width: 1500, height: 1050, dims: vox.dims }), meta }, outDir);
 const isoX = renderIso(mesh.quads, { width: 1500, height: 1050, dims: vox.dims, mirrorX: true });
 writePNG(path.join(outDir, 'axonometric-iso-x.png'), isoX);
 console.log('dims', vox.dims, 'volume(cm3)', (vox.volume / 1000).toFixed(1), 'step', vox.step.toFixed(3));

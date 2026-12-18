@@ -13,17 +13,22 @@
 //   cut_slot               {axis:'X'|'Y', side:'min'|'max', width, depth, center, z:[z0,z1]}
 //   add_arch               {x,y,zBottom,zSpring,r}  带半圆顶的立板（可选）
 
+import { resolveSpecParameters } from './params.js';
+
 export const FEATURE_TYPES = [
   'boss', 'bore', 'add_box', 'cut_box', 'add_prism', 'cut_prism', 'cut_slot', 'add_arch',
 ];
 
 export function normalizeSpec(raw, opts = {}) {
   if (!raw || typeof raw !== 'object') throw new Error('spec 必须是 JSON 对象');
-  const z = raw.z || {};
+  // 参数化：先解析 params，再把数值字段里的表达式替换成数字（label/note 等字符串原样保留）
+  const resolved = resolveSpecParameters(raw);
+  const src = resolved.spec;
+  const z = src.z || {};
   const total = Number(z.total ?? 0);
   if (!(total > 0)) throw new Error('spec.z.total 必须为正数（零件总高）');
   const baseTop = Number(z.baseTop ?? 0);
-  const features = Array.isArray(raw.features) ? raw.features : [];
+  const features = Array.isArray(src.features) ? src.features : [];
   for (let i = 0; i < features.length; i++) {
     const f = features[i];
     if (!f || typeof f !== 'object') throw new Error(`features[${i}] 不是对象`);
@@ -31,14 +36,16 @@ export function normalizeSpec(raw, opts = {}) {
       throw new Error(`features[${i}] 未知类型 "${f.type}"（支持：${FEATURE_TYPES.join('/')}）`);
     }
   }
-  return {
-    name: raw.name || opts.name || '零件',
-    units: raw.units || opts.units || 'mm',
-    note: raw.note || '',
-    baseProfile: raw.baseProfile === 'rect' ? 'rect' : 'silhouette',
+  const out = {
+    name: src.name || opts.name || '零件',
+    units: src.units || opts.units || 'mm',
+    note: src.note || '',
+    baseProfile: src.baseProfile === 'rect' ? 'rect' : 'silhouette',
     z: { baseTop, total },
     features,
   };
+  if (resolved.params && Object.keys(resolved.params).length) out.params = resolved.params;
+  return out;
 }
 
 export function loadSpecFile(fs, path) {

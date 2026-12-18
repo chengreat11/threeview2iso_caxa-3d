@@ -205,3 +205,16 @@ export function findViews(sheet, opts = {}) {
   const usable = refined.filter((g) => g.filled && g.w > sheetW * 0.02 && g.h > sheetH * 0.02);
   return { blocks: refined, usable };
 }
+
+// 阶段 3：布局 → 视图对象（局部墨迹/剪影）。extras 为未归属块。
+export function buildViewsFromLayout(sheet, layout) {
+  const mk = (g, role) => buildView(sheet, g.bbox || g, role, {
+    openContour: g.openContour, fillRatio: g.fillRatio,
+  });
+  const views = { front: null, top: null, side: null };
+  for (const role of ['front', 'top', 'side']) {
+    if (layout[role]) views[role] = mk(layout[role], role);
+  }
+  const extras = (layout.extras || []).map((g) => mk(g, 'extra'));
+  return { views, extras };
+}

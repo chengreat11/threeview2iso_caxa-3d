@@ -8,7 +8,14 @@
     "tvi": "src/cli/index.js"
   },
   "scripts": {
-    "test": "node test/run.js",
+    "test": "node test/all.js",
+    "test:core": "node test/run.js",
+    "test:ir": "node test/ir.js",
+    "test:params": "node test/params.js",
+    "test:step": "node test/step.js",
+    "test:snapshot": "node test/snapshot.js",
+    "test:caxa": "node caxa-com/test/offline.js",
+    "snapshot:update": "node test/snapshot.js --update",
     "read:rocker": "node src/cli/index.js read fixtures/rocker-arm.jpg -o out/rocker-arm",
     "read:p5": "node src/cli/index.js read fixtures/bearing-support.jpg -o out/bearing-support --len top.w=62",
     "build:rocker": "node src/cli/index.js build fixtures/rocker-arm.jpg --spec fixtures/rocker-arm.spec.json -o out/rocker-arm-build --res 200",
@@ -19,6 +26,8 @@
   },
   "dependencies": {
     "jpeg-js": "^0.4.4",
-    "pngjs": "^7.0.0"
+    "pngjs": "^7.0.0",
+    "replicad": "^1.2.2",
+    "replicad-opencascadejs": "^1.2.1"
   }
 }

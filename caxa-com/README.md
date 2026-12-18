@@ -1,4 +1,9 @@
-# caxa-com — 2t3 的独立 CAXA 3D COM 接入层
+# caxa-com — CAXA 3D COM 宿主与兼容入口
+
+> 现状（2026-12）：CAXA COM 适配器已并入主库 `src/adapters/caxa/`（能力表、IR→描述符翻译、
+> ComClient、`buildModel`、`preflightModel`）；本目录保留 **C# STA 宿主**（`host/` + `bin/`）、
+> 宿主编译脚本、离线/冒烟测试、MCP 运行副本，以及旧导入路径/旧 CLI 的兼容包装。
+> 新代码请使用 `tvi caxa build|status` 或从 `src/adapters/caxa/index.js` 导入。
 
 > 目标：把 2t3 的 `model.json / recipe` 通过 **CAXA 3D 2024 的 COM 自动化接口（ICAPI）**
 > 真正建成实体、回读包围盒校验、保存 `.ics` 并出预览图。
