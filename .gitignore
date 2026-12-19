@@ -4,6 +4,8 @@ out/
 *.ics
 # 最终交付件例外（轴承支座：精确菱形眼板 + 原生圆柱通孔，实测 62×47×45 mm）
 !caxa-out/final/bearing-support.ics
+# T 型槽座最终交付件（CAXA 实测 200×200×71 mm）
+!T-slot-base.ics
 
 # 临时工作目录、日志与本地环境
 /work/
@@ -19,5 +21,6 @@ Thumbs.db
 
 # CAXA 专有/编译二进制：公开仓库不提交，由本机 CAXA 3D 2024 生成
 /caxa-com/bin/
+/caxa-kit/bin/
 /caxa-com/mcp-runtime/bridge-backup/*.dll
 /caxa-com/mcp-runtime/bridge-backup/*.exe

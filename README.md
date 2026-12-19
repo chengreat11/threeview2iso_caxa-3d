@@ -6,6 +6,13 @@
 
 > 当前版本：`v0.2.0`。以本 README 与源码为准；`docs/交接总结-给1214.md` 是更早重写阶段的归档，里面提到的“118 项测试”和“自动三向求交默认模式”不属于当前版本。
 
+## 最近更新（2026-12-19）
+
+- **caxa-kit 快速建模模板**：新增 `caxa-kit/`（`run.mjs` / `preflight.mjs` / `lib/client.mjs` / 示例 spec），一条命令完成「启动 CAXA → 建模 → 截图 → 保存 → 重开回读校验 → 剖面图」。全量 62.1 秒、`--no-captures` 快速迭代 23.7 秒（本机实测）；检测到已有 CAXA 时默认拒绝运行，`--dedicated` 可隔离到独立新实例；宿主二进制不纳入公开仓库。
+- **T 型槽座交付**：根目录新增 `T-slot-base.ics` / `T-slot-base.step` / `T-slot-base-preview.png`，对应 spec 为 `caxa-kit/specs/t-slot-base.json`（200×200×71 mm，15 步布尔）；STEP 由 CAXA 导出（AP203）。
+- **轴承支座最终交付**：`caxa-out/final/` 新增 `.ics` / `.stp` 与主/俯/左/轴测四张 PNG（精确菱形眼板 + 原生圆柱通孔，实测 62×47×45 mm）。
+- **建模约定**：新增 `建模约定.md`，记录交付件的坐标/尺寸/命名约定。
+
 ## 最近更新（2026-12-18）
 
 - **统一特征 IR 与后端预检**：新增 `src/model/ir.js` / `planner.js` / `profile.js`；spec 的俯视坐标只在 planner 换算一次，体素、CAXA、OCCT 三个后端与指南生成都只消费 IR；`preflightIR` 在启动 CAXA 之前一次列出不支持的特征与替代方案。
@@ -30,6 +37,8 @@
 | 轴测图 / 任务书 | ✅ | 等轴测 z-buffer 渲染、`model.obj`、`prompt.md`、`caxa-guide.md` |
 | 精确 STEP 导出 | ✅ OCCT 后端 | `tvi step` 或 `tvi build --step`；box / 圆柱 / 任意轴 prism（含真实圆弧），输出 STEP AP214；导出前要求比例已标定，并做尺寸/体积/回读检验，写 `step-report.json` |
 | CAXA 3D COM 接入 | ✅ 主库适配层 + COM 宿主 | 适配器在 `src/adapters/caxa/`，C# 宿主在 `caxa-com/`；启动前按能力表预检，仅支持沿 Z 的拉伸（沿 X/Y 的拉伸体与 `add_arch` 明确报不支持） |
+| CAXA 快速建模模板 | ✅ `caxa-kit/` | spec 驱动的单命令 CAXA 建模/截图/保存/重开校验/剖面；`--no-captures` 快速迭代，`--dedicated` 与手动 CAXA 并行，宿主二进制不入库 |
+| 最终交付件 | ✅ | 根目录 `T-slot-base.*`（T 型槽座 200×200×71）；`caxa-out/final/bearing-support.*`（轴承支座 62×47×45） |
 | 进程内 CAXA MCP 桥 | ✅ 历史兼容 | `caxa-com/mcp-runtime/` 提供旧 `caxa_*` 15 个 MCP 工具，需本机 CAXA 插件 DLL |
 | 自动三向求交/视觉壳重建 | ❌ 未迁移 | 当前 `read` 只输出读图分析；`build` 必须提供 `spec` 与俯视图 |
 | DXF / DWG 输入 | ❌ 未实现 | 仅支持 PNG / JPG 光栅图；矢量输入为后续扩展点 |
@@ -241,6 +250,15 @@ OCCT 精确内核（src/backends/occt.js，WASM 懒加载）
 │  └─ snapshots/                         读图/建模 JSON 快照
 ├─ tools/schematic-gear-pump.mjs         齿轮泵示意 spec 生成与轴测输出
 ├─ docs/                                 规范、架构、错误记录、历史交接
+├─ caxa-kit/                             CAXA 快速建模/校验模板（见 caxa-kit/README.md）
+│  ├─ run.mjs / preflight.mjs            一键建模校验 / 工具链自检
+│  ├─ lib/                               client.mjs（宿主客户端）/ png.mjs（BMP→PNG）
+│  ├─ specs/t-slot-base.json             T 型槽座 spec（200×200×71，15 步布尔）
+│  ├─ bin/                               宿主 EXE 与 interop DLL（本机生成，不入库）
+│  └─ out/                               运行产物（不入库）
+├─ T-slot-base.ics / .step / -preview.png  T 型槽座最终交付件
+├─ 建模约定.md                            交付件坐标/尺寸/命名约定
+├─ caxa-out/final/                       轴承支座最终交付（.ics/.stp/四视图）
 └─ caxa-com/                             CAXA 宿主与旧入口兼容层
    ├─ host/CaxaComHost.cs                C# STA COM 宿主（JSON-lines 协议）
    ├─ scripts/build-host.js              编译宿主并复制本机 interop DLL
@@ -250,7 +268,7 @@ OCCT 精确内核（src/backends/occt.js，WASM 懒加载）
    └─ mcp-runtime/                       15 个 caxa_* MCP 工具运行副本
 ```
 
-不进入公开仓库的内容（见 `.gitignore`）：`node_modules/`、`out/`、`caxa-com/out/`、`*.ics`、`/work/`、`caxa-com/bin/`、`caxa-com/mcp-runtime/bridge-backup/*.dll`、`*.exe`、`.env*`、日志。`caxa-com/README.md` 说明了克隆后如何在本机重新生成宿主。
+不进入公开仓库的内容（见 `.gitignore`）：`node_modules/`、`out/`（含 `caxa-kit/out/`）、`caxa-com/out/`、`*.ics`（已声明的最终交付件除外）、`/work/`、`caxa-com/bin/`、`caxa-kit/bin/`、`caxa-com/mcp-runtime/bridge-backup/*.dll`、`*.exe`、`.env*`、日志。`caxa-com/README.md` 说明了克隆后如何在本机重新生成宿主；`caxa-kit/README.md` 说明了如何放入本机宿主二进制并运行模板。
 
 ## 坐标约定
 
@@ -318,6 +336,7 @@ node caxa-com/test/com-smoke.js     # 真实 CAXA COM 冒烟：需本机 CAXA 3D
 7. **STEP 导出**：`tvi step` 默认要求比例已标定；未标定时按 1px=1mm 导出需显式 `--allow-unscaled`。OCCT 依赖（WASM，解包约 66MB）只在 `--step` 时懒加载；`replicad-opencascadejs` 为 LGPL-2.1，对外分发前请确认许可要求。
 8. **CAXA 与 OCCT 两个后端的能力不同**：CAXA 不支持沿 X/Y 的 prism 与 add_arch（ICAPI 草图平面固定在 XY），OCCT 后端全部支持；因此需要精确 STEP 时优先使用 `tvi step`，`tvi caxa build` 用于生成 `.ics` 与 CAXA 预览。
 9. **许可证**：仓库暂未添加 `LICENSE` 文件，默认保留所有权利；如需公开复用，请先补充许可证。
+10. **caxa-kit 限制**：目前 spec 只支持 `block` 与 `cylinder` 两种基本体（圆角/真实螺纹牙型未纳入），需要本机 CAXA 3D 2024 与宿主二进制（`caxa-kit/bin/` 不入库）；运行前请确认 `caxa-kit/README.md` 中的并行/进程保护说明。
 
 ## 文档索引
 
@@ -325,6 +344,7 @@ node caxa-com/test/com-smoke.js     # 真实 CAXA COM 冒烟：需本机 CAXA 3D
 - [docs/国标图线.md](docs/国标图线.md)：线型/线宽与信息等级、粗细分离开关与阈值
 - [docs/剖视图识读.md](docs/剖视图识读.md)：剖视检测判据、视图切分与盲区
 - [docs/建模错误记录.md](docs/建模错误记录.md)：坐标系、识图、网格、CAXA 桥的踩坑记录
+- [caxa-kit/README.md](caxa-kit/README.md)：CAXA 快速建模/校验模板的用法、耗时与防坑措施
 - [docs/交接总结-给1214.md](docs/交接总结-给1214.md)：上一轮重写交接（历史归档）
 - [caxa-com/README.md](caxa-com/README.md)：CAXA COM 接入层架构、用法、能力矩阵与限制
 - [caxa-com/mcp-runtime/README.md](caxa-com/mcp-runtime/README.md)：旧 `caxa_*` MCP 运行副本说明
